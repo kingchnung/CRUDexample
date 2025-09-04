@@ -9,6 +9,29 @@
 
 <th:block layout:fragment="content">
     <h2 class="text-center">게시판 리스트</h2>
+    <div id="boardSearch" class="my-2">
+        <form id="searchForm">
+            <div class="row g-2 align-items-center">
+                <div class="col-auto">
+                    <label for="search">검색조건</label>
+                </div>
+                <div class="col-auto">
+                    <select class="form-select form-select-sm" id="search" name="search">
+                        <option value="b_title" th:selected="${boardList.requestDTO.search=='b_title'}">글제목</option>
+                        <option value="b_name" th:selected="${boardList.requestDTO.search=='b_name'}">작성자</option>
+                        <option value="b_content" th:selected="${boardList.requestDTO.search=='b_content'}">글내용</option>
+                    </select>
+                </div>
+                <div class="col-auto textArea">
+                    <input type="text" placeholder="검색어를 입력하세요" class="form-control form-control-sm" id="keyword" name="keyword" th:value="${boardList.requestDTO.keyword}"/>
+                </div>
+                <div class="col-auto">
+                    <button type="button" id="searchBtn" class="btn btn-primary btn-sm">Search</button>
+                    <button type="button" id="allSearchBtn" class="btn btn-primary btn-sm">All Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
     <div class="board-table-height">
         <table class="table table-striped table-hover">
             <thead>
@@ -22,12 +45,12 @@
             </thead>
             <tbody class="list">
             <!-- #lists , #sets , #maps : 컬렉션 관련 기능 제공 -->
-            <tr th:if="${#lists.size(boardList) == 0}">
+            <tr th:if="${#lists.size(boardList.list) == 0}">
                 <td colspan="5">등록된 학생 정보가 존재하지 않습니다.</td>
             </tr>
             <!--/* Strings 객체의 유틸리티 메서드는  #strings다.  ex) ${#strings.method(string)} */-->
-            <th:block th:if="${not #strings.isEmpty(boardList)}">
-                <tr class="text-center" th:each="board : ${boardList}" th:object="${board}" th:data-num="*{boardNumber}">
+            <th:block th:if="${not #strings.isEmpty(boardList.list)}">
+                <tr class="text-center" th:each="board : ${boardList.list}" th:object="${board}" th:data-num="*{boardNumber}">
                     <th th:text="*{boardNumber}"></th>
                     <td class="name" th:text="*{boardName}"></td>
                     <td class="goDetail" th:text="*{boardTitle}"></td>
@@ -42,6 +65,7 @@
         <button type="button" id="insertFormBtn" class="btn btn-primary btn-sm mb-2">글쓰기</button>
     </div>
 </th:block>
+
 <th:block layout:fragment="script">
     <script src="/js/board/boardList.js"></script>
 </th:block>
